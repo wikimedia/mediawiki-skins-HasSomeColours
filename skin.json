@@ -8,7 +8,7 @@
 	"license-name": "GPL-2.0-or-later",
 	"type": "skin",
 	"requires": {
-		"MediaWiki": ">= 1.43"
+		"MediaWiki": ">= 1.46"
 	},
 	"ValidSkinNames": {
 		"hassomecolours": {
@@ -25,6 +25,16 @@
 					],
 					"scripts": [
 						"skins.hassomecolours.js"
+					],
+					"menus": [
+						"associated-pages",
+						"variants",
+						"views",
+						"actions",
+						"user-menu",
+						"notifications",
+						"user-interface-preferences",
+						"user-page"
 					]
 				}
 			]

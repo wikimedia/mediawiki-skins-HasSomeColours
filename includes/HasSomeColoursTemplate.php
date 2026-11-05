@@ -315,11 +315,12 @@ class HasSomeColoursTemplate extends BaseTemplate {
 	 * @return string html
 	 */
 	protected function getPageLinks() {
-		// Namespaces: links for 'content' and 'talk' for namespaces with talkpages. Otherwise is just the content.
+		// Associated pages: links for 'content' and 'talk' for namespaces with talkpages.
+		// Otherwise is just the content.
 		// Usually rendered as tabs on the top of the page.
 		$html = $this->getPortlet(
-			'namespaces',
-			$this->data['content_navigation']['namespaces']
+			'associated-pages',
+			$this->data['content_navigation']['associated-pages']
 		);
 		// Variants: Language variants. Displays list for converting between different scripts in the same language,
 		// if using a language where this is applicable.
@@ -352,7 +353,7 @@ class HasSomeColoursTemplate extends BaseTemplate {
 	protected function getUserLinks() {
 		$user = $this->getSkin()->getUser();
 
-		$menu = $this->getPersonalTools();
+		$menu = $this->getPersonalToolsClassic();
 		$dropdown = [];
 		$html = '';
 
@@ -385,6 +386,24 @@ class HasSomeColoursTemplate extends BaseTemplate {
 		);
 
 		return $html;
+	}
+
+	/**
+	 * Backwards compatibility method to get personal tools the "classic" way, merging
+	 * the user-interface-preferences, user-page, notifications and user-menu menus (T423303).
+	 *
+	 * @return array
+	 */
+	private function getPersonalToolsClassic() {
+		$cNav = $this->get( 'content_navigation' );
+		$personalTools = array_merge(
+			$cNav['user-interface-preferences'],
+			$cNav['user-page'],
+			$cNav['notifications'],
+			$cNav['user-menu']
+		);
+
+		return $this->getSkin()->getPersonalToolsForMakeListItem( $personalTools );
 	}
 
 	/**
